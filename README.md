@@ -1,67 +1,25 @@
-# أكاديمية كورسات — منصة كورسات عربية
+# Courses Platform · أكاديمية كورسات
 
-منصة كورسات عربية (RTL) لتعليم البرمجة والتصميم والمونتاج، مبنية كواجهة أمامية كاملة بدون سيرفر.
-البيانات بتتحفظ في `localStorage` بتاع المتصفح.
+Arabic RTL course platform built with React 19, Vite and Tailwind: a course catalogue with search and filters, a lesson player that tracks progress, a completion certificate and an admin panel to manage courses.
 
-## التقنيات
+![Courses Platform · أكاديمية كورسات preview](docs/preview.png)
 
-- **React 19** + **Vite**
-- **Tailwind CSS v4** (بتوكنز تصميم في `src/index.css`)
-- **shadcn/ui** (مكونات مبنية على Radix في `src/components/ui`)
-- **Lucide** أيقونات، **Motion** لحركات خفيفة
-- **React Router** (HashRouter، عشان تشتغل على أي استضافة ثابتة)
-- خط **Cairo** مستضاف محليًا (`src/assets/fonts`) — مفيش أي طلب لخطوط خارجية
-- صور حقيقية من **Pexels** محفوظة في `src/assets/img` — الموقع بيشتغل أوفلاين
+**Live:** https://courses-platform-beta.vercel.app
 
-## التشغيل
+## What it does
+
+- Catalogue with search, category filters and course pages
+- Lesson player with progress tracking and a completion certificate
+- Admin panel for courses and lessons
+- Responsive layout, Arabic RTL throughout
+
+## Stack
+
+`React 19` · `Vite` · `Tailwind CSS` · `Radix UI` · `JavaScript`
+
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
-
-بيفتح على `http://localhost:5173`
-
-## البناء
-
-```bash
-npm run build     # الناتج في dist
-npm run preview   # معاينة نسخة البناء
-```
-
-## الصفحات
-
-| المسار | الصفحة |
-| --- | --- |
-| `#/` | الرئيسية (هيرو، تصنيفات، كورسات، مميزات، مدربون، آراء، أسئلة شائعة) |
-| `#/courses` | كل الكورسات مع بحث وفلترة (تصنيف / مستوى / ترتيب) |
-| `#/course/:id` | تفاصيل الكورس (نظرة عامة، المحتوى، المدرب) |
-| `#/learn/:id` | مشغّل الدروس مع تتبع التقدم وشهادة الإتمام |
-| `#/my-courses` | كورسات الطالب |
-| `#/login` | تسجيل الدخول / إنشاء حساب |
-| `#/admin` | لوحة التحكم (إضافة وتعديل وحذف الكورسات، الطلبة، الاشتراكات، الرسائل) |
-| `#/contact` | تواصل معنا |
-
-## حساب لوحة التحكم (نسخة عرض)
-
-```
-admin@courses.com / admin123
-```
-
-## التصميم المتجاوب
-
-- الهيدر: من 786px ونازل بيتخفي الناف بار ويتحول لأيقونة قائمة تفتح دراور جانبي.
-- التخطيطات متظبطة على 1400 / 786 / 600 / 430 / 360.
-- نقط التوقف مخصصة في `@theme` جوه `src/index.css`: `xs: 430px`, `sm: 600px`, `md: 787px`, `lg: 1024px`, `xl: 1280px`.
-
-## ملاحظات
-
-- الواجهة الأمامية فقط: مفيش دفع حقيقي ولا سيرفر، والاشتراك بيتسجل في المتصفح.
-- البيانات الأولية (كورسات، مدربون، آراء) في `src/lib/data.js` وبتتحفظ أول مرة في `localStorage`.
-- لتغيير البيانات الأولية: عدّل `src/lib/data.js` وامسح مفاتيح `cp:*` من `localStorage` أو غيّر `STORAGE_VERSION` في `src/store/AppStore.jsx`.
-- مفيش أرقام هواتف أو إيميلات وهمية ولا أيقونات سوشيال فاضية في الموقع.
-
-## الصور والخطوط
-
-الصور من [Pexels](https://www.pexels.com) بترخيص الاستخدام المجاني، محفوظة محليًا في `src/assets/img`.
-خط Cairo من Google Fonts (SIL Open Font License)، محفوظ في `src/assets/fonts`.
